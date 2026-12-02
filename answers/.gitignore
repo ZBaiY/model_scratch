@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+09-profiling-and-optimization/cuda/libreference.so
+09-profiling-and-optimization/metal/verify

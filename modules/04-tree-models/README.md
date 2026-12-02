@@ -32,3 +32,34 @@
 ## 完成标准
 
 能独立解释并实现核心树算法，核对分裂和预测；能估算搜索与存储成本、提出预测并验证，解释一种分箱或并行优化及其精度与硬件限制。
+
+## 建议手搓清单与框架边界
+
+可以使用基础数组、排序与随机数；分裂评价、节点样本组织、建树和预测由学习者独立完成。scikit-learn、XGBoost、LightGBM 用作对照，不以 fit/predict 的调用作为手搓证据。
+
+| 建议任务 | 独立完成的部分 | 核对与实验重点 |
+| --- | --- | --- |
+| 单特征回归树桩 | 候选阈值、分裂评价与叶节点预测 | 用小样本手工核对；覆盖重复值、空分支限制和相同增益 |
+| 多特征 CART 回归树 | 节点划分、停止条件、训练数据索引与推理 | 比较不同节点组织的分配、复制与访问成本 |
+| 随机森林 | bootstrap、特征抽样、树集合与预测聚合 | 固定随机性；分析树间并行与内存复用，不要求分布式实现 |
+| 最小 GBDT | 自行组织 boosting 轮次、目标统计与树的贡献 | 先核对平方误差目标，再选适用目标验证 gradient/Hessian；区分不同叶值与正则化约定 |
+| Histogram 分裂 | 自行组织训练集分箱、节点统计和候选分裂评价 | 检查 bin 边界、统计守恒、分箱拟合的时间边界及近似误差 |
+
+建议从树桩推进到小树，再研究集成与直方图。GPU kernel 后续候选是 [Module 09 的 K09](../09-profiling-and-optimization/README.md#gpu-kernel-建议清单)：节点直方图统计；前缀扫描和候选分裂评价可作扩展。Apple GPU 使用 Metal，NVIDIA GPU 使用 CUDA。先复现一个热点，不要求实现完整 GPU GBDT 框架。
+
+## 教程与阅读指南
+
+先读机制和计算组织，资料中的完整算法与源码在独立实现遇到明确问题后再按需查阅。
+
+1. **[Decision Trees — scikit-learn](https://scikit-learn.org/stable/modules/tree.html)**：重点看 Regression、Mathematical formulation、Complexity 与 Tips on practical use，核对 CART 的目标和成本假设；示例模型调用只作 reference。
+2. **[Introduction to Boosted Trees — XGBoost](https://xgboost.readthedocs.io/en/stable/tutorials/model.html)**：阅读目标函数、树集合、树结构评价与分裂相关讨论。重点辨认训练目标、正则化及 gradient/Hessian 的角色，不先照搬建树过程。
+3. **[Features — LightGBM](https://lightgbm.readthedocs.io/en/stable/Features.html)**：读 Optimization in Speed and Memory Usage 与直方图、树生长方式的说明；分布式与高级特性暂时略过。关注统计、数据组织与内存，而非只比较库的训练速度。
+
+## 课堂作业 Notebook
+
+[打开本课练习本](exercises.ipynb)。一个 Notebook 包含本课的多道任务；每题保留推导、预测、实现、核对与追问的空白作答位置，不含答案。
+
+- 04.01：从树桩到小 CART，分裂搜索怎样组织？
+- 04.02：随机森林中，哪些工作可以独立进行？
+- 04.03：Gradient/Hessian 怎样进入 boosting 的一轮？
+- 04.04：Histogram 分箱改变了什么？

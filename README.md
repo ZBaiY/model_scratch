@@ -13,15 +13,16 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| [modules](modules/) | 九个模块的目标、问题、任务与完成标准 |
+| [modules](modules/README.md) | 九课课堂作业 Notebook、目标、阅读资料与完成标准 |
 | [experiments](experiments/README.md) | 独立控制变量实验与统一空白模板 |
 | [notes](notes/README.md) | 学习者经过验证的理解、估算与开放问题 |
 | [benchmarks](benchmarks/README.md) | 性能测量条件、原始结果与统计口径 |
 | [references](references/README.md) | 高质量参考资料索引 |
 | [reviews](reviews/README.md) | 对学习者实现的只读审查记录 |
+| [answers](answers/README.md) | 与九课作业对应的答案 Notebook、运行输出与 Metal/CUDA 参考源码 |
 
 从路线选择任务，先写问题与成本估算，再由学习者实现与验证；性能运行前留下预测，运行后对比并记录可迁移的理解。实验模板见 [experiments/TEMPLATE.md](experiments/TEMPLATE.md)。各记录通过相对链接互相引用，避免重复维护结果。
 
 默认场景是股票日频横截面预测，也可用小规模合成数据隔离计算因素。仓库服务于计算学习，不承担生产研究平台职责。
 
-当前初始化仅建立文档与目录，没有实现、依赖或实验结果。开始任务前由学习者给出下一条指令。
+学习任务与参考答案分开保存；答案的生成和 Agent 验证不构成学习者掌握证据。可用 Apple GPU 通过 MPS/Metal 开展实验，NVIDIA GPU 对应 CUDA；硬件路径与先后安排以 [ROADMAP.md](ROADMAP.md) 为准。

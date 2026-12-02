@@ -18,7 +18,7 @@
 
 建议从 01 到 02 建立基础，再将 03 与 05 配合学习；04 可作为独立分支。随后学习 06、07、08，并在 09 汇总跨架构优化经验。基础计时与性能记录贯穿各模块，不必等到 09 才测量。
 
-Triton 与 CUDA 的学习安排在能够解释张量布局、同步、访存和 profiling 证据之后。现阶段无需安装 GPU 工具链；CPU 实验与纸面 GPU 成本分析可以先行，二者的证据不可混用。
+自定义 GPU kernel（Apple Metal、NVIDIA CUDA，或后续选择的 Triton）的学习安排在能够解释张量布局、同步、访存和 profiling 证据之后。Apple Silicon 可先用 PyTorch MPS 进行真实 GPU 张量与训练实验，再用 Metal 学习手写 kernel；NVIDIA 环境对应 CUDA。现阶段无需为了入门额外安装工具链；CPU、MPS/Metal、CUDA 的实验与纸面成本分析分别记录，证据不可混用。具体 kernel 选题见 [Module 09](modules/09-profiling-and-optimization/README.md#gpu-kernel-建议清单)。
 
 ## 各模块通用验收
 
